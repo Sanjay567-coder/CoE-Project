@@ -1,0 +1,14 @@
+@import "./common.css";
+
+/* warden.css */
+.container{ max-width:980px; margin:18px auto; padding:16px }
+.card{ padding:16px; border-radius:10px; background:var(--card); box-shadow:0 6px 18px rgba(15,23,42,0.04) }
+.table{ width:100%; border-collapse:collapse; margin-top:12px }
+.table th, .table td{ padding:10px; border:1px solid #e6e9ef; text-align:center }
+.table th{ background:var(--accent); color:#fff; font-weight:700 }
+.btn{ background:var(--accent); color:#fff; padding:8px 12px; border-radius:6px; border:0; cursor:pointer }
+.btn.ghost{ background:transparent; color:var(--accent); border:1px solid rgba(37,99,235,0.12) }
+.status-pill{ padding:6px 8px; border-radius:999px; font-weight:700 }
+.status-pending{ background:#fff3e6; color:#b45b00 }
+.status-approved{ background:#e6fff2; color:#007a3d }
+.status-rejected{ background:#fff0f0; color:#9b1c1c }

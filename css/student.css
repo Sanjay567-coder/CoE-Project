@@ -1,0 +1,19 @@
+@import "./common.css";
+
+/* student.css */
+.top-section{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px }
+.panel{ background:var(--card); padding:16px; border-radius:10px; box-shadow:0 6px 18px rgba(15,23,42,0.04); }
+.form-panel label{ display:block; margin-bottom:8px; font-weight:600; color:var(--text); }
+input[type="text"], input[type="date"], input[type="time"], textarea, select {
+  width:100%; padding:10px; border-radius:8px; border:1px solid #e6e9ef; margin-top:6px; background:transparent;color:var(--text);
+}
+.actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+.action-btn{ background:var(--accent); color:#fff; padding:8px 14px; border-radius:8px; border:none; cursor:pointer; }
+.Submit-btn{ background:var(--accent); color:white; padding:8px 14px; border-radius:8px; cursor:pointer }
+.Cancel-btn{ background:transparent; color:var(--accent); border:1px solid rgba(37,99,235,0.08); padding:8px 14px; border-radius:8px; }
+.table{ width:100%; border-collapse:collapse; margin-top:12px }
+.table th{ text-align:center; padding:12px; background:bisque; }
+.table td{ padding:8px; border-bottom:1px solid #f3f6fb; text-align:center; }
+.status-approved{ background:#dcfce7; color:var(--success); padding:6px 10px; border-radius:8px; font-weight:700 }
+.status-pending{ background:#fff9db; color:#a16207; padding:6px 10px; border-radius:8px; font-weight:700 }
+.status-rejected{ background:#fee2e2; color:var(--danger); padding:6px 10px; border-radius:8px; font-weight:700 }

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student - Outpass</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+  <div id="injected-navbar"></div>
+
+  <header class="topbar" style="display:none"></header>
+
+  <main class="container">
+    <!-- Student Info -->
+    <div id="student-info" class="student-info card" style="margin-bottom:14px">
+    </div>
+
+    <section class="panel">
+      <h2>Your Requests</h2>
+      <div id="student-info-alt" class="muted"></div>
+      <table id="requests-table" class="table">
+        <thead>
+          <tr>
+            <th>S.no</th>
+            <th>Out Date</th>
+            <th>Out Time</th>
+            <th>In Date</th>
+            <th>In Time</th>
+            <th>Reason</th>
+            <th>Status (Advisor / HOD / Warden)</th>
+            <th>E-pass</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel" style="margin-top:18px">
+      <h2>Raise Outpass</h2>
+      <form id="outpass-form" class="form-panel">
+        <div class="row" style="display:flex;gap:12px;">
+          <label style="flex:1">Student Name
+            <input type="text" id="studentName" required>
+          </label>
+          <label style="flex:1">Room Number
+            <input type="text" id="roll" required>
+          </label>
+        </div>
+
+        <div class="row" style="display:flex;gap:12px;margin-top:10px;">
+          <label style="flex:1">Class / Section
+            <input type="text" id="classSection" required>
+          </label>
+          <label style="flex:1">Phone Number
+            <input type="tel" id="phone" required>
+          </label>
+        </div>
+
+        <fieldset style="margin-top:10px;">
+          <legend>Outpass Timing</legend>
+          <div class="row" style="display:flex;gap:12px;">
+            <label style="flex:1">Out Date<input type="date" id="outDate" required></label>
+            <label style="flex:1">Out Time<input type="time" id="outTime" required></label>
+          </div>
+          <div class="row" style="display:flex;gap:12px;margin-top:8px;">
+            <label style="flex:1">In Date<input type="date" id="inDate" required></label>
+            <label style="flex:1">In Time<input type="time" id="inTime" required></label>
+          </div>
+        </fieldset>
+
+        <label style="display:block;margin-top:10px">Reason for Leave
+          <textarea id="reason" rows="4" required placeholder="Short justification..."></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="Submit-btn">Submit Request</button>
+          <a href="student.html" class="Cancel-btn">Cancel</a>
+        </div>
+        <div id="form-msg" class="muted"></div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Your app.js logic (you had App module earlier). We keep it external in your project.
+       For demo, we won't re-create entire App module here; if you already have app.js from project, include it.
+       If not, simple mock code below will populate table & hook form. -->
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Minimal mock behavior to preserve the flow from your original app.js
+    // If you already have a more complete app.js (the one you gave earlier), use that instead.
+    (function(){
+      // sample student info
+      const student = { name: "LINGESH R", classSec: "CSE-I", rollNo: "25CSI032" };
+      document.getElementById('student-info').textContent = `Student: ${student.name} | Class: ${student.classSec} | Roll No: ${student.rollNo}`;
+
+      // mock storage for requests
+      const STORAGE_KEY = 'outpass_demo_requests';
+      function load(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch(e){return[]}}
+      function save(data){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+
+      function renderTable(){
+        const tb = document.querySelector('#requests-table tbody');
+        tb.innerHTML = '';
+        const data = load();
+        data.forEach((r,i)=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${i+1}</td>
+            <td>${r.outDate}</td>
+            <td>${r.outTime}</td>
+            <td>${r.inDate}</td>
+            <td>${r.inTime}</td>
+            <td title="${r.reason}">${r.reason.length>30? r.reason.slice(0,30)+'…':r.reason}</td>
+            <td>A: <strong>${r.status.advisor}</strong> / H: <strong>${r.status.hod}</strong> / W: <strong>${r.status.warden}</strong></td>
+            <td><button class="action-btn" onclick="alert('View: '+${r.id})">View</button></td>
+          `;
+          tb.appendChild(tr);
+        });
+      }
+
+      // attach form
+      const form = document.getElementById('outpass-form');
+      form?.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const payload = {
+          id: 'REQ-'+Math.floor(Math.random()*90000+10000),
+          name: document.getElementById('studentName').value || student.name,
+          roll: document.getElementById('roll').value || student.rollNo,
+          class: document.getElementById('classSection').value || student.classSec,
+          phone: document.getElementById('phone').value,
+          outDate: document.getElementById('outDate').value,
+          outTime: document.getElementById('outTime').value,
+          inDate: document.getElementById('inDate').value,
+          inTime: document.getElementById('inTime').value,
+          reason: document.getElementById('reason').value,
+          status: {advisor:'pending', hod:'pending', warden:'pending'},
+          createdAt: new Date().toISOString()
+        };
+        const arr = load(); arr.unshift(payload); save(arr);
+        document.getElementById('form-msg').textContent = 'Request submitted ✅';
+        form.reset();
+        renderTable();
+      });
+
+      // initial render
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

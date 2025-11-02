@@ -1,0 +1,135 @@
+/* common.css - shared styles and theme variables */
+:root{
+  --accent: #0055aa; /* your project's blue from earlier */
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #111827;
+  --soft: #eef2ff;
+  --danger: #e74c3c;
+  --success: #16a34a;
+  --nav-height: 68px;
+}
+
+/* dark theme overrides */
+:root[data-theme="dark"]{
+  --bg: #0b1220;
+  --card: #0f1724;
+  --text: #e6eef8;
+  --muted: #9aa6b2;
+  --soft: #0b1b2a;
+}
+
+/* misc resets */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  padding-top: var(--nav-height);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* topbar container (injected HTML expects this class) */
+#injected-navbar{
+  position: fixed;
+  top:0; left:0; right:0;
+  height: var(--nav-height);
+  background: var(--card);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  z-index:10000;
+  box-shadow: 0 2px 10px rgba(2,6,23,0.04);
+}
+
+/* inner content styling */
+#injected-navbar .topbar-inner{
+  max-width:1100px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:12px 20px;
+}
+
+/* brand */
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+  width:40px;height:40px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--accent),#4cc1ff);
+  color:white;font-weight:700;
+}
+.brand-title{display:flex;flex-direction:column;line-height:1}
+.app-title{font-weight:700}
+.app-sub{font-size:12px;color:var(--muted)}
+
+/* nav links desktop */
+.nav-links{
+  margin-left:8px;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  flex:1;
+  justify-content:center;
+}
+.nav-links a{
+  color:var(--text);
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:14px;
+}
+.nav-links a.active{ background:var(--soft); color:var(--accent)}
+
+/* nav actions on right */
+.nav-actions{display:flex;gap:10px;align-items:center}
+.theme-toggle{
+  background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:8px;cursor:pointer;
+}
+
+/* hamburger */
+.hamburger{
+  display:none;
+  background:transparent;border:0;font-size:22px;cursor:pointer;padding:6px 8px;
+}
+
+/* mobile slide menu */
+.mobile-menu{
+  display:none;
+  position:fixed;
+  top:var(--nav-height);
+  right:0;
+  background:var(--card);
+  width:220px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.12);
+  border-left:1px solid rgba(0,0,0,0.04);
+  padding:12px;
+  z-index:9999;
+  transform: translateY(-12px);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+.mobile-menu.open{ display:block; transform: none; opacity:1; }
+.mobile-menu a{ display:block; padding:8px 10px; color:var(--text); text-decoration:none; border-radius:6px; margin-bottom:6px; font-weight:600}
+
+/* content utilities */
+.container{
+  max-width:1100px;
+  margin: 18px auto;
+  padding: 14px;
+}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+.muted{color:var(--muted);font-size:13px}
+
+/* responsive adjustments */
+@media (max-width:900px){
+  .nav-links{ display:none }
+  .hamburger{ display:block }
+  .nav-actions{ margin-left:auto }
+}

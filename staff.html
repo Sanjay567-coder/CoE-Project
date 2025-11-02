@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Staff Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/staff.css">
+</head>
+<body>
+  <div id="injected-navbar"></div>
+
+  <div class="container">
+    <h3>Pending Outpass Requests</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Reason</th>
+          <th>Parent Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Priya Sharma</td>
+          <td>Going home for the weekend</td>
+          <td id="parentStatus">Waiting</td>
+          <td>
+            <button class="btn" onclick="showParentConfirm()">Send to Parent</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Parent confirmation simulation -->
+    <div id="parentConfirm" class="parent-box hidden">
+      <h4>Parent Confirmation</h4>
+      <p>Parent of <b>Priya Sharma</b> received the message.</p>
+      <button class="btn success" onclick="approveParent()">Parent Approved ✅</button>
+      <button class="btn danger" onclick="rejectParent()">Parent Rejected ❌</button>
+    </div>
+
+    <!-- After parent approves -->
+    <div id="forwardHOD" class="hidden" style="margin-top:12px">
+      <h4>Forward Request to HOD</h4>
+      <p>Parent approved. You can now send this request to HOD.</p>
+      <button class="btn" onclick="forwardToHOD()">Send to HOD</button>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    function showParentConfirm() {
+      document.getElementById('parentConfirm').classList.remove('hidden');
+    }
+    function approveParent() {
+      document.getElementById('parentStatus').innerText = 'Approved';
+      document.getElementById('parentConfirm').classList.add('hidden');
+      document.getElementById('forwardHOD').classList.remove('hidden');
+    }
+    function rejectParent() {
+      document.getElementById('parentStatus').innerText = 'Rejected';
+      document.getElementById('parentConfirm').classList.add('hidden');
+    }
+    function forwardToHOD() {
+      alert('Request forwarded to HOD successfully!');
+      document.getElementById('forwardHOD').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
